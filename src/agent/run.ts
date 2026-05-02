@@ -6,7 +6,7 @@ import { SYSTEM_PROMPT } from "./system/prompt.ts";
 
 import type { AgentCallbacks } from "../types.ts";
 
-const MODEL_NAME = "gpt-5-mini";
+const MODEL_NAME = "openai.gpt-oss-120b";
 
 export async function runAgent(
   userMessage: string,
@@ -15,7 +15,7 @@ export async function runAgent(
 ): Promise<any> {
   // Filter and check if we need to compact the conversation history before starting
   const { text } = await generateText({
-    model: openai(MODEL_NAME),
+    model: openai.chat(MODEL_NAME),
     prompt: userMessage,
     system: SYSTEM_PROMPT,
     tools,
@@ -23,3 +23,5 @@ export async function runAgent(
 
   console.log(text);
 }
+
+runAgent("HELLO");
