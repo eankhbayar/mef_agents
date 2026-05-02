@@ -1,5 +1,9 @@
+import "dotenv/config";
+
 import { generateText, type ModelMessage } from "ai";
 import { openai } from "@ai-sdk/openai";
+
+import { getTracer, Laminar } from "@lmnr-ai/lmnr";
 
 import { tools } from "./tools/index.ts";
 import { SYSTEM_PROMPT } from "./system/prompt.ts";
@@ -7,6 +11,10 @@ import { SYSTEM_PROMPT } from "./system/prompt.ts";
 import type { AgentCallbacks } from "../types.ts";
 
 const MODEL_NAME = "openai.gpt-oss-120b";
+
+Laminar.initialize({
+  projectApiKey: process.env.LMNR_PROJECT_API_KEY,
+});
 
 export async function runAgent(
   userMessage: string,
@@ -19,6 +27,10 @@ export async function runAgent(
     prompt: userMessage,
     system: SYSTEM_PROMPT,
     tools,
+    experimental_telemetry: {
+      isEnabled: true,
+      tracer: getTracer(),
+    },
   });
 
   console.log(text);
